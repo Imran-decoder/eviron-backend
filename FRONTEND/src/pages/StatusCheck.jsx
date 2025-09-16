@@ -60,55 +60,63 @@ const StatusCheck = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-12 p-6 bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 text-center">
-        Check Transaction Status
-      </h2>
-
-      <div className="flex gap-3 mb-4">
-        <input
-          type="text"
-          placeholder="Enter Custom Order ID"
-          value={customOrderId}
-          onChange={(e) => setCustomOrderId(e.target.value)}
-          className="flex-1 px-4 py-3 border rounded-lg dark:bg-gray-800 dark:text-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
-        />
-        <button
-          onClick={handleCheck}
-          disabled={!customOrderId || loading}
-          className={`px-5 py-3 rounded-lg text-white font-semibold transition-colors ${
-            !customOrderId || loading
-              ? "bg-blue-300 cursor-not-allowed"
-              : "bg-blue-600 hover:bg-blue-700"
-          }`}
-        >
-          {loading ? "Checking..." : "Check"}
-        </button>
-      </div>
-
-      {status && (
-        <div className="mt-4 p-5 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 space-y-2">
-          {status.error ? (
-            <p className="text-red-500 font-semibold">{status.error}</p>
-          ) : (
-            <>
-              <p className="text-gray-700 dark:text-gray-200 font-medium">
-                Status: {renderStatusBadge()}
-              </p>
-              {status.transaction_amount && (
-                <p className="text-gray-600 dark:text-gray-300">
-                  Transaction Amount: <span className="font-semibold">₹{status.transaction_amount}</span>
-                </p>
-              )}
-              {status.order_amount && (
-                <p className="text-gray-600 dark:text-gray-300">
-                  Order Amount: <span className="font-semibold">₹{status.order_amount}</span>
-                </p>
-              )}
-            </>
-          )}
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
+      <div className="w-full max-w-lg bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 p-10">
+        <div className="flex flex-col items-center mb-6">
+          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <h2 className="text-3xl font-extrabold mb-1 text-fuchsia-700 dark:text-fuchsia-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+            Transaction Status Checker
+          </h2>
+          <p className="text-gray-500 dark:text-gray-300 text-center">
+            Instantly check the status of any transaction by Order ID.
+          </p>
         </div>
-      )}
+
+        <div className="flex gap-3 mb-4">
+          <input
+            type="text"
+            placeholder="Enter Custom Order ID"
+            value={customOrderId}
+            onChange={(e) => setCustomOrderId(e.target.value)}
+            className="flex-1 px-4 py-3 border-2 border-purple-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-gray-800 dark:text-gray-200 transition text-lg"
+          />
+          <button
+            onClick={handleCheck}
+            disabled={!customOrderId || loading}
+            className={`px-5 py-3 rounded-xl text-white font-semibold transition-colors ${
+              !customOrderId || loading
+                ? "bg-purple-300 cursor-not-allowed"
+                : "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+            } shadow-lg`}
+          >
+            {loading ? "Checking..." : "Check"}
+          </button>
+        </div>
+
+        {status && (
+          <div className="mt-4 p-6 bg-gray-50 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 space-y-2 text-center">
+            {status.error ? (
+              <p className="text-red-500 font-semibold">{status.error}</p>
+            ) : (
+              <>
+                <p className="text-gray-700 dark:text-gray-200 font-medium mb-2">
+                  Status: {renderStatusBadge()}
+                </p>
+                {status.transaction_amount && (
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Transaction Amount: <span className="font-semibold">₹{status.transaction_amount}</span>
+                  </p>
+                )}
+                {status.order_amount && (
+                  <p className="text-gray-600 dark:text-gray-300">
+                    Order Amount: <span className="font-semibold">₹{status.order_amount}</span>
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

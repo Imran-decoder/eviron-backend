@@ -48,44 +48,52 @@ const SchoolTransactions = () => {
   }, [schoolId]);
 
   return (
-    <div className="max-w-7xl mx-auto mt-10 p-6 bg-white dark:bg-gray-900 rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100 text-center md:text-left">
-        Search Transactions by School ID
-      </h2>
-
-      {/* School ID Input */}
-      <div className="mb-6 flex justify-center md:justify-start">
-        <input
-          type="text"
-          placeholder="Enter School ID"
-          value={schoolInput}
-          onChange={(e) => setSchoolInput(e.target.value)}
-          className="w-full md:w-1/3 px-4 py-2 border rounded-lg dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
-      </div>
-
-      {loading ? (
-        <div className="text-center py-10 text-gray-500 dark:text-gray-300">
-          Loading transactions...
+    <div className="min-h-screen flex flex-col items-center justify-start bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
+      <div className="w-full max-w-4xl bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 p-10">
+        <div className="flex flex-col items-center mb-8">
+          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <h2 className="text-3xl font-extrabold mb-1 text-fuchsia-700 dark:text-fuchsia-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+            School Transactions Lookup
+          </h2>
+          <p className="text-gray-500 dark:text-gray-300 text-center">
+            Instantly view all transactions for a specific school.
+          </p>
         </div>
-      ) : transactions.length > 0 ? (
-        <div className="overflow-x-auto">
-          <Table
-            data={transactions}
-            columns={columns}
-            className="w-full border border-gray-200 dark:border-gray-700 rounded-md"
-            rowClassName="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+
+        {/* School ID Input */}
+        <div className="mb-8 flex justify-center">
+          <input
+            type="text"
+            placeholder="Enter School ID"
+            value={schoolInput}
+            onChange={(e) => setSchoolInput(e.target.value)}
+            className="w-full md:w-2/3 px-5 py-3 border-2 border-purple-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-gray-800 dark:text-gray-200 transition text-lg"
           />
         </div>
-      ) : schoolId ? (
-        <div className="text-center py-6 text-gray-500 dark:text-gray-400">
-          No transactions found for school <span className="font-semibold">{schoolId}</span>.
-        </div>
-      ) : (
-        <div className="text-center py-6 text-gray-500 dark:text-gray-400">
-          Enter a School ID to see transactions.
-        </div>
-      )}
+
+        {loading ? (
+          <div className="text-center py-10 text-gray-500 dark:text-gray-300 animate-pulse">
+            🔄 Loading transactions...
+          </div>
+        ) : transactions.length > 0 ? (
+          <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 shadow-lg">
+            <Table
+              data={transactions}
+              columns={columns}
+              className="w-full"
+              rowClassName="hover:bg-purple-50 dark:hover:bg-gray-800 transition-colors"
+            />
+          </div>
+        ) : schoolId ? (
+          <div className="text-center py-6 text-gray-500 dark:text-gray-400">
+            No transactions found for school <span className="font-semibold text-fuchsia-700 dark:text-fuchsia-300">{schoolId}</span>.
+          </div>
+        ) : (
+          <div className="text-center py-6 text-gray-500 dark:text-gray-400">
+            Enter a School ID to see transactions.
+          </div>
+        )}
+      </div>
     </div>
   );
 };

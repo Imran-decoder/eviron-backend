@@ -28,14 +28,19 @@ const Register = () => {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-100 to-blue-300 dark:from-gray-900 dark:to-gray-800">
+    <div className="flex justify-center items-center min-h-screen bg-gradient-to-br from-purple-200 via-pink-100 to-yellow-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       <form
         onSubmit={handleSubmit}
-        className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-xl w-full max-w-md"
+        className="bg-white/90 dark:bg-gray-900/90 p-10 rounded-3xl shadow-2xl w-full max-w-lg border border-gray-200 dark:border-gray-700"
+        style={{ backdropFilter: "blur(6px)" }}
       >
-        <h2 className="text-3xl font-extrabold mb-6 text-center text-gray-800 dark:text-gray-100">
-          Sign Up
-        </h2>
+        <div className="flex flex-col items-center mb-6">
+          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <h2 className="text-4xl font-bold mb-1 text-purple-700 dark:text-purple-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+            Create Account
+          </h2>
+          <p className="text-gray-500 dark:text-gray-300 text-sm">Sign up for your EduViron account</p>
+        </div>
 
         {error && (
           <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
@@ -48,7 +53,7 @@ const Register = () => {
             placeholder="Username"
             value={form.username}
             onChange={handleChange}
-            className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600 transition"
+            className="w-full px-4 py-3 border-2 border-purple-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-gray-800 dark:text-gray-200 transition"
             required
           />
         </div>
@@ -60,7 +65,7 @@ const Register = () => {
             placeholder="Password"
             value={form.password}
             onChange={handleChange}
-            className="w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600 transition"
+            className="w-full px-4 py-3 border-2 border-purple-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-gray-800 dark:text-gray-200 transition"
             required
           />
         </div>
@@ -68,14 +73,14 @@ const Register = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 rounded-lg bg-gradient-to-r from-blue-500 to-blue-700 text-white font-semibold hover:from-blue-600 hover:to-blue-800 transition disabled:opacity-50"
+          className="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold hover:from-purple-600 hover:to-pink-600 transition disabled:opacity-50 shadow-lg"
         >
           {loading ? "Registering..." : "Sign Up"}
         </button>
 
-        <p className="mt-4 text-sm text-center text-gray-600 dark:text-gray-300">
+        <p className="mt-6 text-sm text-center text-gray-600 dark:text-gray-300">
           Already have an account?{" "}
-          <a href="/sign-in" className="text-blue-600 hover:underline">
+          <a href="/sign-in" className="text-pink-600 hover:underline font-semibold">
             Login
           </a>
         </p>
