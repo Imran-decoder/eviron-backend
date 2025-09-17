@@ -1,4 +1,5 @@
 import { useState } from "react";
+import axios from "axios";
 import { checkTransactionsStatus } from "../services/api";
 import { CheckCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
 
@@ -14,6 +15,12 @@ const StatusCheck = () => {
     try {
       const res = await checkTransactionsStatus(customOrderId);
       setStatus(res.data);
+    //   try {
+    //   const res = await axios.get(`/transaction-status/${orderId}`);
+    //   setStatus(res.data);
+    // } catch (e) {
+    //   setStatus({ error: "Not found or error occurred" });
+    // }
     } catch (err) {
       console.error(err);
       setStatus({ error: "Failed to fetch status" });
@@ -63,7 +70,7 @@ const StatusCheck = () => {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
       <div className="w-full max-w-lg bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 p-10">
         <div className="flex flex-col items-center mb-6">
-          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <img src="/logo.svg" alt="Logo" className="w-24 h-24 mb-2" />
           <h2 className="text-3xl font-extrabold mb-1 text-fuchsia-700 dark:text-fuchsia-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
             Transaction Status Checker
           </h2>

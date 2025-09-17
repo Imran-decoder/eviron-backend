@@ -11,7 +11,7 @@ export const Sidebar = () => {
   ];
 
   return (
-    <aside className=" w-64 bg-white dark:bg-gray-900 border-r dark:border-gray-700 min-h-screen shadow-sm">
+    <aside className=" w-full bg-white dark:bg-gray-900 border-r dark:border-gray-700 min-h-screen shadow-sm">
       <div className="p-6 flex flex-col">
         <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-8 item">
           

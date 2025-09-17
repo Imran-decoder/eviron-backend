@@ -49,9 +49,9 @@ const SchoolTransactions = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-start bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
-      <div className="w-full max-w-4xl bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 p-10">
+      <div className="w-full max-full bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 p-10">
         <div className="flex flex-col items-center mb-8">
-          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <img src="/logo.svg" alt="Logo" className="w-24 h-24 mb-2" />
           <h2 className="text-3xl font-extrabold mb-1 text-fuchsia-700 dark:text-fuchsia-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
             School Transactions Lookup
           </h2>
@@ -67,7 +67,7 @@ const SchoolTransactions = () => {
             placeholder="Enter School ID"
             value={schoolInput}
             onChange={(e) => setSchoolInput(e.target.value)}
-            className="w-full md:w-2/3 px-5 py-3 border-2 border-purple-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-gray-800 dark:text-gray-200 transition text-lg"
+            className="w-full md:w-full px-5 py-3 border-2 border-purple-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-gray-800 dark:text-gray-200 transition text-lg"
           />
         </div>
 

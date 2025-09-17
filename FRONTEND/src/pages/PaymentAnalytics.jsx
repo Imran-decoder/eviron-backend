@@ -143,7 +143,7 @@ const PaymentsAnalytics = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 text-gray-900 dark:text-gray-100 p-8 space-y-12">
       <div className="flex flex-col items-center mb-8">
-        <img src="/vite.svg" alt="Logo" className="w-16 h-16 mb-2" />
+        <img src="/logo.svg" alt="Logo" className="w-20 h-20 mb-2" />
         <h1 className="text-4xl font-extrabold text-fuchsia-700 dark:text-fuchsia-300 mb-2 tracking-tight" style={{ fontFamily: "'Montserrat', sans-serif" }}>
           Payment Insights
         </h1>

@@ -76,10 +76,10 @@ const Transactions = () => {
     new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(value);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
-      <div className="max-w-7xl mx-auto p-8 bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 relative">
+   <div className="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-12 px-4">
+     <div className="w-full p-4 md:p-8 bg-white/90 dark:bg-gray-900/90 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 relative">
         <div className="flex flex-col items-center mb-8">
-          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <img src="/logo.svg" alt="Logo" className="w-24 h-24 mb-2" />
           <h2 className="text-3xl font-extrabold mb-1 text-fuchsia-700 dark:text-fuchsia-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
             All Transactions
           </h2>
@@ -109,7 +109,7 @@ const Transactions = () => {
             />
             <button
               onClick={() => {}}
-              className="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl shadow transition"
+              className="px-4 py-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-900 hover:to-pink-600 text-white rounded-xl shadow transition"
             >
               Search
             </button>
@@ -160,9 +160,9 @@ const Transactions = () => {
             No transactions found.
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 shadow-lg">
-            <table className="min-w-full border-collapse table-auto">
-              <thead className="bg-purple-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200">
+          <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/80 shadow-lg ">
+            <table className="min-w-full border-collapse table-auto ">
+              <thead className="bg-purple-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 ">
                 <tr>
                   <th className="py-3 px-4 border-b">Sr No</th>
                   <th className="py-3 px-4 border-b">School ID</th>
@@ -174,16 +174,16 @@ const Transactions = () => {
                   <th className="py-3 px-4 border-b">Collect ID</th>
                 </tr>
               </thead>
-              <tbody className="text-gray-800 dark:text-gray-200">
+              <tbody className="text-gray-800 dark:text-gray-200 ">
                 {transactions.map((tx, idx) => (
                   <tr
                     key={tx.collect_id}
-                    className="hover:bg-purple-50 dark:hover:bg-gray-800 transition-colors"
+                    className="hover:bg-purple-200 dark:hover:bg-gray-900 transition-colors hover:cursor-pointer hover:text-fuchsia-900 hover:font-semibold "
                   >
                     <td className="py-2 px-4 border-b">{idx + 1}</td>
                     <td className="py-2 px-4 border-b">{tx.school_id}</td>
                     <td
-                      className="py-2 px-4 border-b cursor-pointer flex items-center gap-1 hover:text-fuchsia-700"
+                      className="py-2 px-4 border-b cursor-pointer flex items-center gap-1 hover:text-fuchsia-900"
                       onClick={() => copyToClipboard(tx.custom_order_id)}
                       title={tx.custom_order_id}
                     >
@@ -212,7 +212,7 @@ const Transactions = () => {
                       </span>
                     </td>
                     <td
-                      className="py-2 px-4 border-b cursor-pointer flex items-center gap-1 hover:text-fuchsia-700"
+                      className="py-2 px-4 border-b cursor-pointer flex items-center gap-1 hover:text-fuchsia-900"
                       onClick={() => copyToClipboard(tx.collect_id)}
                       title={tx.collect_id}
                     >

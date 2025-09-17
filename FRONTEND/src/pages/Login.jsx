@@ -42,7 +42,7 @@ const Login = () => {
         style={{ backdropFilter: "blur(6px)" }}
       >
         <div className="flex flex-col items-center mb-6">
-          <img src="/vite.svg" alt="Logo" className="w-14 h-14 mb-2" />
+          <img src="/logo.svg" alt="Logo" className="w-24 h-24 mb-2" />
           <h2 className="text-4xl font-bold mb-1 text-purple-700 dark:text-purple-300" style={{ fontFamily: "'Montserrat', sans-serif" }}>
             Welcome Back
           </h2>

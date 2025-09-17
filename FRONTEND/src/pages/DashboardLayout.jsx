@@ -6,7 +6,7 @@ export const DashboardLayout = ({ children }) => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col items-center justify-center">
         <Navbar />
-        <main className="flex-1 w-full max-w-4xl mx-auto p-10 mt-8 rounded-3xl shadow-2xl bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700">
+        <main className="flex-1 w-full max-w-full mx-auto p-10 mt-8 rounded-3xl shadow-2xl bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700">
           {children}
         </main>
       </div>

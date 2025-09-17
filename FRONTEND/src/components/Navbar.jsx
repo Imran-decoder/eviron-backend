@@ -62,9 +62,9 @@ export const Navbar = ({ onLogin }) => {
   ];
 
   return (
-    <nav className="bg-white dark:bg-gray-900 shadow-lg sticky top-0 z-50">
+    <nav className="  sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex justify-between items-center">
-        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-gray-50 tracking-tight">
+        <h1 className="text-2xl md:text-3xl font-extrabold text-gray-900 dark:text-gray-50 tracking-tight pr-7">
           School Dashboard
         </h1>
 
